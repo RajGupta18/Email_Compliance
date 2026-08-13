@@ -40,25 +40,25 @@ def build_compliance_prompt(
     policies = "\n\n".join(
         f"""
 Policy ID:
-{policy['policy']["policy_id"]}
+{policy["policy_id"]}
 
 Category:
-{policy['policy']["category"]}
+{policy["category"]}
 
 Title:
-{policy['policy']["title"]}
+{policy["title"]}
 
 Definition:
-{policy['policy']["definition"]}
+{policy["definition"]}
 
 Violations:
-{chr(10).join("- " + item for item in policy['policy']["violations"])}
+{chr(10).join("- " + item for item in policy["violations"])}
 
 Exceptions:
-{chr(10).join("- " + item for item in policy['policy']["exceptions"])}
+{chr(10).join("- " + item for item in policy["exceptions"])}
 
 Examples:
-{chr(10).join("- " + item for item in policy['policy']["examples"])}
+{chr(10).join("- " + item for item in policy["examples"])}
 """
         for policy in retrieved_policies
     )
